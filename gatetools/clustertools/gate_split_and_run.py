@@ -11,6 +11,7 @@ import numpy as np
 import sys
 import time
 import gatetools
+from datetime import datetime
 
 sys.path.append(os.path.join(os.path.dirname(os.path.realpath(gatetools.__file__)), "clustertools"))
 
@@ -258,6 +259,21 @@ def runJobs(mac, jobs, env, splittime, output, alias, copydata, dry, qt, jobfile
                           ',MACRODIR=' + outputDir + \
                           ',ENVCOMMAND=' + envCommand + \
                           ' ' + jobFile
+            elif get_dns_domain() == 'u-bourgogne.fr':
+                command = 'qsub -q batch -pe smp 2 -N \"' + 'gatejob' + '.' + runId + '_' + str(i) + \
+                          '\" -o ' + outputDir + \
+                          ' -v \"PARAM=' + paramtogateJob + \
+                          ',INDEX=' + str(i) + \
+                          ',INDEXMAX=' + str(jobs) + \
+                          ',OUTPUTDIR=' + outputDir + \
+                          ',RELEASEDIR=' + releasedir + \
+                          ',TEMPDIR=' + '/tmp3' + \
+                          ',MACROFILE=' + os.path.join(outputDir, mainMacroFile) + \
+                          ',MACRODIR=' + outputDir + \
+                          ',PBS_JOBID=' + str('local_' + str(i)) + \
+                          ',SUBMITTED=' + datetime.now().strftime('%c') + \
+                          ',ENVCOMMAND=' + envCommand + \
+                          '\" ' + jobFile
             elif qsub is None:
                 command = 'PARAM=\" ' + paramtogateJob + \
                         '\" INDEX=' + str(i) + \
