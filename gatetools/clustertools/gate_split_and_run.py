@@ -70,6 +70,8 @@ def runJobs(mac, jobs, env, splittime, output, alias, copydata, dry, qt, jobfile
             jobFile = os.path.join(directoryJobFiles, 'gate_job_ccin2p3.slurm')
         elif get_dns_domain() == 'idris.fr':
             jobFile = os.path.join(directoryJobFiles, 'gate_job_idris.slurm')
+        elif get_dns_domain() == 'u-bourgogne.fr':
+            jobFile = os.path.join(directoryJobFiles, 'gate_job_ccub.job')
         else:
             jobFile = os.path.join(directoryJobFiles, 'gate_job_cluster.job')
         if not os.path.isfile(jobFile):
